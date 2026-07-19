@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+
 export const Interruptor = () => {
   const [encendido, setEncendido] = useState(false);
 

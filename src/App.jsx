@@ -1,33 +1,30 @@
-//import { useState } from 'react'
-import { useState } from 'react';
-import reactLogo from './assets/react.svg';
-import viteLogo from './assets/vite.svg';
-import heroImg from './assets/hero.png';
-//import { CampoTexto } from './components/CampoTexto';
-//import { MensajeBienvenida } from './components/MensajeBienvenida';
-import {Encabezado} from './components/Encabezado';
-import {ListaAlumnos} from './components/ListaAlumnos';
-import {DetalleAlumno} from './components/DetalleAlumno';
+import { Routes, Route } from 'react-router-dom';
+import { Encabezado } from './components/Encabezado/Encabezado';
+import { PaginaListaAlumnos } from './pages/PaginaListaAlumnos/PaginaListaAlumnos';
+import { PaginaDetalleAlumno } from './pages/PaginaDetalleAlumno/PaginaDetalleAlumno';
+import { PaginaCrearAlumno } from './pages/PaginaCrearAlumno/PaginaCrearAlumno';
+import { PaginaEditarAlumno } from './pages/PaginaEditarAlumno/PaginaEditarAlumno';
+
 import './App.css';
- 
+
 function App() {
-  const [idAlumnoSeleccionado, setIdAlumnoSeleccionado] = useState(null);
-  const nombreEstudiante = 'Jeremías Rosa';
-  const horaActual = new Date().getHours();
- 
-  //console.log('id alumno seleccionado:', idAlumnoSeleccionado);
   return (
     <>
       <Encabezado usuarioActivo={'Jeremías Rosa'} />
 
-      <ListaAlumnos onSeleccionarAlumno={setIdAlumnoSeleccionado} />
+      <main className='contenedor'>
+        <Routes>
+          <Route path='/' element={<PaginaListaAlumnos />} />
 
+          <Route path='/alumnos/nuevo' element={<PaginaCrearAlumno />} />
 
-      {idAlumnoSeleccionado && (
-        <DetalleAlumno idAlumno={idAlumnoSeleccionado} />
-      )}
+          <Route path='/alumnos/:id' element={<PaginaDetalleAlumno />} />
+
+          <Route path='/alumnos/:id/editar' element={<PaginaEditarAlumno />} />
+        </Routes>
+      </main>
     </>
   );
 }
- 
+
 export default App;

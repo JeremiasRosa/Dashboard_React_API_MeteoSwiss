@@ -1,0 +1,149 @@
+/* FormularioCrear.module.css
+   Misma base que FormularioEditar.module.css, pero con acento
+   verde (#2E7D4F) en vez de azul, para diferenciar visualmente
+   la acción de "crear" de la de "editar".
+*/
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 1.25rem;
+  background-color: #eaf7ef;
+  border: 1px solid #cfe9d8;
+  border-top: 4px solid #2e7d4f;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(31, 41, 51, 0.08);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.titulo {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1e3a5f;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.etiqueta {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #52606d;
+}
+
+.entrada,
+.selector {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.9rem;
+  color: #1f2933;
+  background-color: #ffffff;
+  border: 1px solid #c7e0d1;
+  border-radius: 6px;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.entrada:focus,
+.selector:focus {
+  outline: none;
+  border-color: #2e7d4f;
+  box-shadow: 0 0 0 3px rgba(46, 125, 79, 0.15);
+}
+
+.entrada::placeholder {
+  color: #9aa5b1;
+}
+
+.entradaError,
+.selectorError {
+  border-color: #b23a48;
+}
+
+.entradaError:focus,
+.selectorError:focus {
+  box-shadow: 0 0 0 3px rgba(178, 58, 72, 0.15);
+}
+
+.mensajeError {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #b23a48;
+}
+
+.acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.botonGuardar,
+.botonCancelar {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.05s ease;
+}
+
+.botonGuardar {
+  border: 1px solid #2e7d4f;
+  background-color: #2e7d4f;
+  color: #ffffff;
+}
+
+.botonGuardar:hover {
+  background-color: #256a42;
+  border-color: #256a42;
+}
+
+.botonCancelar {
+  border: 1px solid #dde3e8;
+  background-color: #ffffff;
+  color: #52606d;
+}
+
+.botonCancelar:hover {
+  background-color: #f4f6f8;
+}
+
+.botonGuardar:active,
+.botonCancelar:active {
+  transform: scale(0.98);
+}
+
+.botonGuardar:focus-visible,
+.botonCancelar:focus-visible {
+  outline: 2px solid #2e7d4f;
+  outline-offset: 2px;
+}
+
+/* Tablet en adelante: botones en fila */
+@media (min-width: 480px) {
+  .formulario {
+    padding: 1.75rem;
+  }
+
+  .acciones {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .botonGuardar,
+  .botonCancelar {
+    width: auto;
+    flex: 0 1 auto;
+    padding: 0.65rem 1.5rem;
+  }
+}

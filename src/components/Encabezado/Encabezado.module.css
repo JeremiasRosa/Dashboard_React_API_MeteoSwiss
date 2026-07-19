@@ -1,0 +1,59 @@
+/* Encabezado.module.css
+   Usa la misma paleta corporativa del resto de la app:
+   - Azul institucional: #1E3A5F (fondo del header)
+   - Azul acero:         #345B78 (acento / texto secundario claro)
+*/
+ 
+.encabezado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  padding: 1.25rem 1.25rem;
+  background-color: #1e3a5f;
+  border-bottom: 4px solid #345b78;
+  box-sizing: border-box;
+  text-align: center;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+ 
+.titulo {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+}
+ 
+.usuario {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #cfe0ee;
+}
+ 
+/* Tablet en adelante */
+@media (min-width: 480px) {
+  .encabezado {
+    padding: 1.5rem 2rem;
+  }
+ 
+  .titulo {
+    font-size: 1.5rem;
+  }
+}
+ 
+/* Escritorio */
+@media (min-width: 768px) {
+  .encabezado {
+    padding: 1.75rem 2.5rem;
+  }
+ 
+  .titulo {
+    font-size: 1.75rem;
+  }
+ 
+  .usuario {
+    font-size: 0.9rem;
+  }
+}
